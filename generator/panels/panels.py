@@ -9,7 +9,7 @@ data:   stats, activity and repos, built from DATA.json (fetch_data.py writes it
 import datetime as dt, json, os, re, sys, textwrap
 from gen import esc, font_b64
 
-BG, LINE, MUTED, TEXT, SOFT, ACC = "#0d1117", "#30363d", "#7d8590", "#e6edf3", "#b1bac4", "#f5a35c"
+BG, LINE, MUTED, TEXT, SOFT, ACC = "#010409", "#30363d", "#7d8590", "#e6edf3", "#b1bac4", "#f5a35c"
 MONO = "M,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 W, HALF = 880, 435
 G = "https://github.com/PANAGIVTHS/"

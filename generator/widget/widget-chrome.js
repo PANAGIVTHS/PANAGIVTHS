@@ -11,7 +11,7 @@
   const _paint = paint;
   paint = function (a) {
     const f = ctx.fillRect.bind(ctx); let first = true;
-    ctx.fillRect = function (...r) { if (first) { first = false; ctx.fillStyle = "#0d1117"; } return f(...r); };
+    ctx.fillRect = function (...r) { if (first) { first = false; ctx.fillStyle = "#010409"; } return f(...r); };
     _paint(a); ctx.fillRect = f;
     chrome();
   };
@@ -32,7 +32,7 @@
       // the koi swim under the text; a soft dark halo keeps it readable
       const text = (s, x, y, font, col, align = "left") => {
         ctx.font = font; ctx.textAlign = align;
-        ctx.shadowColor = "#0d1117"; ctx.shadowBlur = 10; ctx.fillStyle = col;
+        ctx.shadowColor = "#010409"; ctx.shadowBlur = 10; ctx.fillStyle = col;
         for (let k = 0; k < 3; k++) ctx.fillText(s, x, y);
         ctx.shadowBlur = 0; ctx.fillText(s, x, y);
       };
