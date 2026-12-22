@@ -42,6 +42,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Playwright with Chromium, and the Python libraries
+        timeout-minutes: 5  # normally ~30 s; a hung apt mirror fails fast instead of eating the job's 30 min
         run: |
           cd generator/widget
           npm install --no-save --no-package-lock playwright@1.48.2
