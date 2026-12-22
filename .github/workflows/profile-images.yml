@@ -1,13 +1,20 @@
-# Rebuilds the parts of the profile README that depend on GitHub data: contributions.gif and the
-# stats, activity and repos panels. They are published to the `output` branch as one force-pushed
-# commit, so main doesn't collect a new multi-megabyte GIF every day. Any failure stops the job
-# before the push, and the README keeps showing the last good files.
+# Rebuilds the parts of the profile README that depend on GitHub data: the stats, activity and repos
+# panels every day, contributions.gif on Mondays (or when asked). They are published to the `output`
+# branch as one force-pushed commit, so main doesn't collect a new multi-megabyte GIF. Any failure
+# stops the job before the push, and the README keeps showing the last good files.
+# The repo is public, so the runner minutes are free; a run is ~1 min, ~5 min with the GIF.
 name: Profile images
 
 on:
   schedule:
     - cron: "17 3 * * *"  # once a day, 03:17 UTC
   workflow_dispatch:
+    inputs:
+      gif:
+        description: "Rebuild contributions.gif (auto: on Mondays, or if none is published yet)"
+        type: choice
+        options: [auto, "yes", "no"]
+        default: auto
 
 permissions:
   contents: write
@@ -23,7 +30,6 @@ jobs:
     env:
       FONT_URL: https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
       FONT_SHA256: 6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf
-      OUT: ${{ runner.temp }}/out
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
 
@@ -49,35 +55,10 @@ jobs:
           unzip -q "$RUNNER_TEMP/jbm.zip" 'fonts/ttf/*' -d "$RUNNER_TEMP/jbm"
           echo "FONT_DIR=$RUNNER_TEMP/jbm/fonts/ttf" >> "$GITHUB_ENV"
 
-      - name: Read the contribution calendar and commit counts
+      - name: Build and publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 generator/fetch_data.py "${{ github.repository_owner }}" "$RUNNER_TEMP/data.json"
-
-      - name: Build the panels
-        run: |
-          mkdir -p "$OUT"
-          cd generator/panels && python3 panels.py "$RUNNER_TEMP/data.json" "$OUT" data
-
-      - name: Build contributions.gif
-        run: generator/build_contributions.sh "$RUNNER_TEMP/data.json" "$OUT/contributions.gif"
-
-      - name: Check the results
-        run: |
-          for f in contributions.gif stats.svg activity.svg repos.svg; do test -s "$OUT/$f" || { echo "missing $f"; exit 1; }; done
-          size=$(stat -c %s "$OUT/contributions.gif")
-          echo "contributions.gif: $size bytes"
-          test "$size" -lt 10000000 || { echo "contributions.gif is over 10 MB"; exit 1; }
-
-      - name: Publish to the output branch
-        run: |
-          cp "$RUNNER_TEMP/data.json" "$OUT/"
-          printf '# output\n\nBuilt daily by .github/workflows/profile-images.yml on main and force-pushed as one commit.\nDo not commit here.\n' > "$OUT/README.md"
-          git checkout --orphan output-new
-          git rm -rfq .
-          git clean -fdxq
-          cp "$OUT"/* .
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Profile images for $(date -u +%F)"
-          git push --force origin HEAD:output
+          LOGIN: ${{ github.repository_owner }}
+          BUILD_GIF: ${{ inputs.gif || 'auto' }}
+          OUT: ${{ runner.temp }}/out  # the runner context isn't allowed in job-level env
+        run: generator/ci.sh
