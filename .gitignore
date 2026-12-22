@@ -1,0 +1,8 @@
+generator/widget/fr*/
+__pycache__/
+node_modules/
+# built daily by the Action and published to the output branch
+assets/stats.svg
+assets/activity.svg
+assets/repos.svg
+assets/contributions.gif
