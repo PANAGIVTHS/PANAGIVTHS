@@ -1,6 +1,6 @@
 <p><img src="assets/header.gif" alt="Panagiotis Tsogkas, @PANAGIVTHS. Electrical and Computer Engineering, University of Thessaly. GPU and processor architecture." width="100%"></p>
 
-<p><img src="assets/about.svg" alt="About: an Electrical and Computer Engineering student at the University of Thessaly, interested in GPU and processor architecture. Largest project: a SIMT GPGPU in SystemVerilog that runs C kernels on an FPGA and draws to HDMI." width="100%"></p>
+<p><img src="assets/about.svg" alt="About: I'm an Electrical and Computer Engineering student at the University of Thessaly, interested in GPU, CPU architecture and graphics. My largest project so far is a GPU I built from scratch in SystemVerilog. It runs C programs on an FPGA and draws straight to a screen. I like understanding how things work under the hood, and the best way I've found to do that is to build them myself." width="100%"></p>
 
 <p><img src="https://raw.githubusercontent.com/PANAGIVTHS/PANAGIVTHS/output/stats.svg" alt="GitHub stats and languages" width="100%"></p>
 

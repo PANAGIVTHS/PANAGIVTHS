@@ -37,9 +37,10 @@ def panel(x, y, w, h, label=None, right=None):
 
 
 # ======================= static panels =======================
-ABOUT = ("I'm an Electrical and Computer Engineering student at the University of Thessaly, interested in GPU and processor "
-         "architecture: how a design turns into pipelines, memory systems and timing paths, and how software ends up using them. "
-         "My largest project so far is a SIMT GPGPU written from scratch in SystemVerilog that runs C kernels on an FPGA and draws to HDMI.")
+ABOUT = ("I'm an Electrical and Computer Engineering student at the University of Thessaly, interested in GPU, CPU architectu"
+         're and graphics. My largest project so far is a GPU I built from scratch in SystemVerilog. It runs C programs on an'
+         " FPGA and draws straight to a screen. I like understanding how things work under the hood, and the best way I've fo"
+         'und to do that is to build them myself.')
 SKILLS = [("HARDWARE", ["SystemVerilog", "Verilog", "RISC-V", "AXI4", "Vivado", "Vitis HLS", "Verilator", "timing closure"]),
           ("PARALLEL & GPU", ["CUDA", "multi-GPU", "OpenMP", "pthreads", "Nsight", "perf", "Intel Advisor"]),
           ("SOFTWARE", ["C", "C++", "Python", "Linux kernel", "FUSE", "OpenGL", "GNU Radio", "JavaScript"])]

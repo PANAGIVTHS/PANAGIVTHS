@@ -15,7 +15,7 @@ def esc(s):
 
 @functools.lru_cache(maxsize=None)
 def _font_b64(path, chars):
-    font = TTFont(path)
+    font = TTFont(path, recalcTimestamp=False)  # same bytes every build, no churn in git
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern"]  # no ligatures: "->" and "==" stay as typed
